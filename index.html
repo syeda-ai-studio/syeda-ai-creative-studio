@@ -474,9 +474,9 @@ const CONFIG = {
   email: "syedasyeda32301@gmail.com",
   phone: "03124949578",          // shown as written; dialled as +92 312 4949578
   phoneIntl: "+923124949578",    // international format used for call + WhatsApp links
-  instagram: "",   // e.g. "https://instagram.com/yourstudio"
-  tiktok: "",      // e.g. "https://tiktok.com/@yourstudio"
-  facebook: "",    // e.g. "https://facebook.com/yourstudio"
+  instagram: "https://www.instagram.com/itsmee889977/",
+  tiktok: "https://www.tiktok.com/@syeda32301",
+  facebook: "",    // empty = Facebook icon hidden. e.g. "https://facebook.com/yourstudio"
   whatsapp: "923124949578"     // country code + number, no +
 };
 
@@ -563,8 +563,8 @@ const wa = CONFIG.whatsapp.replace(/\D/g, "");
 $("#direct").innerHTML = [
   ["EMAIL", CONFIG.email ? `<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>` : ph("Add your studio email")],
   ["PHONE", CONFIG.phone ? `<a href="tel:${esc(CONFIG.phoneIntl)}">${esc(CONFIG.phone)}</a>` : ph("Add your phone number")],
-  ["INSTAGRAM", CONFIG.instagram ? `<a href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener">${esc(CONFIG.instagram.replace(/^https?:\/\/(www\.)?/, ""))}</a>` : ph("Add your Instagram link")],
-  ["TIKTOK", CONFIG.tiktok ? `<a href="${esc(CONFIG.tiktok)}" target="_blank" rel="noopener">${esc(CONFIG.tiktok.replace(/^https?:\/\/(www\.)?/, ""))}</a>` : ph("Add your TikTok link")],
+  ["INSTAGRAM", CONFIG.instagram ? `<a href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener">@${esc(CONFIG.instagram.replace(/\/+$/, "").split("/").pop().replace(/^@/, ""))}</a>` : ph("Add your Instagram link")],
+  ["TIKTOK", CONFIG.tiktok ? `<a href="${esc(CONFIG.tiktok)}" target="_blank" rel="noopener">@${esc(CONFIG.tiktok.replace(/\/+$/, "").split("/").pop().replace(/^@/, ""))}</a>` : ph("Add your TikTok link")],
   ["WHATSAPP", wa ? `<a href="https://wa.me/${wa}" target="_blank" rel="noopener">${esc(CONFIG.phone)} <span class="placeholder">(${esc(CONFIG.phoneIntl)})</span></a>` : ph("Add your WhatsApp number")]
 ].map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join("");
 $("#reach").innerHTML = (wa ? `<a class="btn wa-btn" href="https://wa.me/${wa}?text=${encodeURIComponent("Hi Syeda AI Creative Studio, I'd like to discuss a project.")}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.8 9.8 0 00-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1012 2.2zm0 17.8a8 8 0 01-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 00-.7.3 2.8 2.8 0 00-.9 2.1 4.9 4.9 0 001 2.6 11.2 11.2 0 004.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.7-1.2.2-.6.2-1 .1-1.2l-.6-.1z"/></svg>CHAT ON WHATSAPP</a>` : "")
@@ -583,7 +583,7 @@ const icons = {
 };
 const socialHTML = list => list.map(([n, u, ext]) => `<a href="${u ? esc(u) : "#contact"}" ${u && ext ? 'target="_blank" rel="noopener"' : ""} aria-label="${n}${u ? "" : " (link coming soon)"}" title="${n}">${icons[n]}</a>`).join("");
 const socialList = [["Instagram", CONFIG.instagram, 1], ["TikTok", CONFIG.tiktok, 1], ["WhatsApp", wa ? "https://wa.me/" + wa : "", 1], ["Email", CONFIG.email ? "mailto:" + CONFIG.email : "", 0]];
-$("#social").innerHTML = socialHTML([...socialList.slice(0, 2), ["Facebook", CONFIG.facebook, 1], ...socialList.slice(2)]);
+$("#social").innerHTML = socialHTML([...socialList.slice(0, 2), ...(CONFIG.facebook ? [["Facebook", CONFIG.facebook, 1]] : []), ...socialList.slice(2)]);
 $("#csocial").innerHTML = socialHTML(socialList);
 
 /* package buttons prefill the form */
